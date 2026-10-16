@@ -19,34 +19,20 @@ class OpenThermWebApi:
         self.host = host
         self.secret = secret
 
-    def authenticate(self) -> bool:
-        """Test connection."""
-
-        token = self.get_token()
-        if token:
-            return True
-
-        return False
-
-    def get_token(self) -> str:
-        """Get bearer token."""
-        api_url = urllib.parse.urljoin(self.host, "/connect/token")
-        headers = {"Content-Type": "application/x-www-form-urlencoded"}
-
-        data = {
-            "grant_type": "client_credentials",
-            "scope": "OpenThermAPI",
+    def _headers(self) -> dict[str, str]:
+        """Return headers for authenticated requests."""
+        return {
+            "Content-Type": "application/json",
+            "X-Api-Key": self.secret,
         }
 
-        response = requests.post(
-            api_url,
-            data=data,
-            headers=headers,
-            auth=("WebApi", self.secret),
-            timeout=TIMEOUT,
-        ).json()
-
-        return response.get("access_token")
+    def authenticate(self) -> bool:
+        """Test connection."""
+        api_url = urllib.parse.urljoin(self.host, "/opentherm/devices")
+        response = requests.get(
+            api_url, headers=self._headers(), timeout=TIMEOUT
+        )
+        return response.status_code == 200
 
     def get_controller(self) -> OpenThermController:
         """Get controller."""
@@ -54,28 +40,20 @@ class OpenThermWebApi:
 
     def refresh_controller(self) -> OpenThermController:
         """Retrieve controller."""
-        token = self.get_token()
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        }
-
         api_url = urllib.parse.urljoin(self.host, "/opentherm/controller")
-        response = requests.get(api_url, headers=headers, timeout=TIMEOUT)
+        response = requests.get(
+            api_url, headers=self._headers(), timeout=TIMEOUT
+        )
         self.controller = OpenThermController(response)
         return self.controller
 
     def push_change(self) -> None:
         """Push controller."""
-        token = self.get_token()
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        }
-
         api_url = urllib.parse.urljoin(self.host, "/opentherm/controller")
         data = self.controller.get_json()
-        requests.put(api_url, headers=headers, json=data, timeout=TIMEOUT)
+        requests.put(
+            api_url, headers=self._headers(), json=data, timeout=TIMEOUT
+        )
 
     def set_room_temperature(self, temperature: float) -> None:
         """Set room temperature."""
