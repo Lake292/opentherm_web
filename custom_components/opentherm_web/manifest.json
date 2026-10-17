@@ -4,12 +4,12 @@
   "codeowners": ["@Lake292"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/Lake292/opentherm_web",
+  "documentation": "https://github.com/Lake292/opentherm-web",
   "homekit": {},
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/Lake292/opentherm_web/issues",
+  "issue_tracker": "https://github.com/Lake292/opentherm-web/issues",
   "requirements": [],
   "ssdp": [],
-  "version": "0.0.1",
+  "version": "0.1.0",
   "zeroconf": []
 }

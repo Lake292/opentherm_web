@@ -1,20 +1,33 @@
 {
-    "config": {
-        "abort": {
-            "already_configured": "Device is already configured"
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "wrong_account": "API token does not match this configured host"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "invalid_host": "Host must be a full URL with http:// or https://",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host",
+          "api_token": "API Token"
         },
-        "error": {
-            "cannot_connect": "Failed to connect",
-            "invalid_auth": "Invalid authentication",
-            "unknown": "Unexpected error"
-        },
-        "step": {
-            "user": {
-                "data": {
-                    "host": "Host",
-                    "password": "Password"
-                }
-            }
+        "data_description": {
+          "host": "Full URL including http:// or https://"
         }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate OpenTherm Web",
+        "description": "The API token is invalid or has changed. Enter a new API token.",
+        "data": {
+          "api_token": "API Token"
+        }
+      }
     }
+  }
 }

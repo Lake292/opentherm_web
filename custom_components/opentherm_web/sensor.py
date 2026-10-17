@@ -14,7 +14,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import OpenThermWebCoordinator
-from .const import DOMAIN
+from .const import DOMAIN, MANUFACTURER
 from .opentherm_controller import OpenThermController
 from .opentherm_web_api import OpenThermWebApi
 
@@ -89,7 +89,7 @@ class OpenThermSensor(CoordinatorEntity[OpenThermWebCoordinator], SensorEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, self.controller.device_id)},
             name="OpenThermWeb",
-            manufacturer="Lake292",
+            manufacturer=MANUFACTURER,
         )
         self.refresh()
 
