@@ -84,8 +84,8 @@ class OpenThermWaterHeater(
             self._attr_icon = "mdi:water-boiler-auto"
             self._attr_current_operation = STATE_GAS
 
-        self._attr_current_temperature = self.controller.dhw_temperature
-        self._attr_target_temperature = self.controller.dhw_setpoint
+        self._attr_native_current_temperature = self.controller.dhw_temperature
+        self._attr_native_target_temperature = self.controller.dhw_setpoint
         self._attr_is_away_mode_on = self.controller.dhw_away
 
     async def async_set_temperature(self, **kwargs: Any) -> None:

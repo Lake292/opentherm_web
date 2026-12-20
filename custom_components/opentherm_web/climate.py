@@ -75,8 +75,8 @@ class OpenThermClimate(CoordinatorEntity[OpenThermWebCoordinator], ClimateEntity
     def refresh(self) -> None:
         """Handle updated data from the coordinator."""
         self.controller = self.coordinator.data.web_api.get_controller()
-        self._attr_current_temperature = self.controller.room_temperature
-        self._attr_target_temperature = self.controller.room_setpoint
+        self._attr_native_current_temperature = self.controller.room_temperature
+        self._attr_native_target_temperature = self.controller.room_setpoint
 
         if not self.controller.chw_away:
             self._attr_hvac_mode = HVACMode.AUTO
